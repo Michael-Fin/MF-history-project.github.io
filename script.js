@@ -17,8 +17,15 @@ function showTab(tabID, clickedButton) {
 }
 
 function routeCipher(plaintext, columns, key) {
+    if (plaintext === "") {
+        return ""
+    }
     const words = plaintext.split(' ');
     const keys = key.split(' ');
+
+    if (keys.length != columns) {
+        return ""
+    }
 
     const arbitraryWords = [
         "sell", "neck", "engine", "kept", "road", "thought", 
@@ -68,10 +75,45 @@ function routeCipher(plaintext, columns, key) {
     return (encrypted.join(' '))
 }
 
+function substitutionCipher(plaintext, key) {
+    const alphabet = [
+        "A", "B", "C", "D", "E", "F", "G", "H", 
+        "I", "J", "K", "L", "M", "N", "O", "P", 
+        "Q", "R", "S", "T", "U", "V", "W", "X", 
+        "Y", "Z"
+    ];
+
+    var isAlpha = function(ch){ // Checks if character is alphabetic
+        return /^[A-Z]$/i.test(ch);
+    }
+
+    const keyAlphabet = key.split('').map(char => char.toUpperCase());
+    const plaintextArray = plaintext.split('').map(char => char.toUpperCase());
+    let ciphertext = [];
+
+    for (let char of plaintextArray) {
+        if (isAlpha(char)) {
+            const substitute = keyAlphabet[alphabet.indexOf(char)];
+            ciphertext.push(substitute);
+        } else {
+            ciphertext.push(char);
+        }
+    }
+    
+    return ciphertext.join('')
+}
+
 function runRouteCipher() {
     const plaintext = document.getElementById('routeCipher-input').value.trim();
     const columns = parseInt(document.getElementById('routeCipher-columns').value);
     const key = document.getElementById('routeCipher-key').value.trim();
 
     document.getElementById('routeCipher-output').value = routeCipher(plaintext, columns, key);
+}
+
+function runSubstitutionCipher() {
+    const plaintext = document.getElementById('subCipher-input').value.trim();
+    const key = document.getElementById('subCipher-key').value.trim();
+
+    document.getElementById('subCipher-output').value = substitutionCipher(plaintext, key);
 }
